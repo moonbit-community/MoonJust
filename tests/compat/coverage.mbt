@@ -235,7 +235,7 @@ fn spec_index_shape_errors(text : String) -> Array[String] {
     } else if seen.contains(upstream_test) {
       errors.push("duplicate spec-index upstream identity: " + upstream_test)
     } else {
-      seen.add(upstream_test)
+      seen.insert(upstream_test)
     }
     let fixture_path = fields[1]
       .to_owned()
@@ -266,7 +266,7 @@ fn spec_index_shape_errors(text : String) -> Array[String] {
       if seen_local.contains(local_key) {
         errors.push(upstream_test + ": duplicate local test mapping")
       } else {
-        seen_local.add(local_key)
+        seen_local.insert(local_key)
       }
     }
     let source_anchor = fields[3]

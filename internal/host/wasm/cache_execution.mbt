@@ -215,7 +215,7 @@ pub impl @host.HostCacheStore for ExecutionFs with fn clean_cache(
       [digest, "json"] | ["", digest, "tmp" | "lease"] if cache_hex(
           digest.to_owned(),
           64,
-        ) => digests.add(digest.to_owned())
+        ) => digests.insert(digest.to_owned())
       ["", digest, nonce, "stage"] if recipe_prefix is None &&
         cache_hex(digest.to_owned(), 64) &&
         cache_hex(nonce.to_owned(), 24) => {

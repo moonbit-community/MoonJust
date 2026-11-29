@@ -19,7 +19,7 @@ pub impl @host.HostFs for ExecutionFs with fn stream_regular_file(
     chunk_size,
     consume,
     () => @async_fs.open(path.as_string(), mode=ReadOnly),
-    (file, buffer, limit) => file.read_into(buffer, max_len=limit),
+    (file, dst) => file.read_into(dst),
   )
 }
 
@@ -32,7 +32,7 @@ async fn stream_open_file(
   chunk_size : Int32,
   consume : (Bytes) -> Unit,
   open_file : async () -> @async_fs.File,
-  read : async (@async_fs.File, FixedArray[Byte], Int32) -> Int32,
+  read : async (@async_fs.File, MutArrayView[Byte]) -> Int32,
 ) -> @host.FileMetadata raise @host.HostError {
   let file = open_file() catch { error => raise read_error(error, path) }
   defer file.close()
@@ -49,7 +49,7 @@ async fn stream_open_file(
   let buffer = FixedArray::make(capacity, b'\x00')
   for remaining = size; remaining > 0L; {
     let limit = Int64::min(remaining, capacity.to_int64()).to_int()
-    let count = read(file, buffer, limit) catch {
+    let count = read(file, buffer.mut_view(end=limit)) catch {
       error => raise read_error(error, path)
     }
     if count <= 0 || count > limit {

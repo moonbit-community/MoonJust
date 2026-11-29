@@ -9,7 +9,7 @@ fn collect_expression_references(
   match expression {
     Variable(name~, ..) =>
       if !locals.contains(name) && compilation.variable(name) is Some(_) {
-        references.add(name)
+        references.insert(name)
       }
     Call(name~, arguments~, ..) => {
       for argument in arguments {
@@ -19,10 +19,10 @@ fn collect_expression_references(
       }
       guard !functions.contains(name) else { return }
       guard compilation.function(name) is Some(definition) else { return }
-      functions.add(name)
+      functions.insert(name)
       let parameters : Set[String] = Set([])
       for parameter in definition.parameters() {
-        parameters.add(parameter.name())
+        parameters.insert(parameter.name())
       }
       collect_expression_references(
         compilation,
@@ -94,7 +94,7 @@ fn resolved_recipe_name(
     if seen.contains(current) {
       return None
     }
-    seen.add(current)
+    seen.insert(current)
     current = next
   }
   if compilation.recipe(current) is Some(_) {
@@ -123,11 +123,11 @@ pub fn recipe_variable_references(
     if visited.contains(name) {
       continue
     }
-    visited.add(name)
+    visited.insert(name)
     let recipe = compilation.recipe(name).unwrap()
     let locals : Set[String] = Set([])
     for parameter in recipe.parameters() {
-      locals.add(parameter.name())
+      locals.insert(parameter.name())
     }
     for parameter in recipe.parameters() {
       match parameter.default_value() {

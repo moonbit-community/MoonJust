@@ -1080,7 +1080,7 @@ compare = ["status", "stdout", "stderr", "tree"]
 upstream_tests = []
 upstream_anchors = []
 allowed_difference = "product-identity"
-candidate_stdout_sha256 = "de59db85b4d0275d47f74b2fb1e9c1ef1dd9a0c9319cbee6579bf899209bf2c1"
+candidate_stdout_sha256 = "0e98497c358eb9c77fa0f7230f91b9f1fb32258bfc4dd5c3474cde36d359820c"
 reason = "MoonJust reports its own package name and version."
 
 [[case]]

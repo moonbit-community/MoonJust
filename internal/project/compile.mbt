@@ -56,7 +56,7 @@ fn module_items(
     })
     for child in graph.imports_from(index) {
       if !scheduled.contains(child) {
-        scheduled.add(child)
+        scheduled.insert(child)
         stack.push(child)
       }
     }

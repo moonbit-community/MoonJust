@@ -112,7 +112,7 @@ fn compile_full(
               span=parameter.span(),
             )
           }
-          parameters.add(parameter.name())
+          parameters.insert(parameter.name())
         }
         functions.push(value)
         symbols.push(Symbol::new(name, Function, value.span()))
@@ -353,11 +353,11 @@ fn compile_full(
       "RED", "GREEN", "YELLOW", "BLUE", "MAGENTA", "CYAN", "WHITE", "BG_BLACK", "BG_RED",
       "BG_GREEN", "BG_YELLOW", "BG_BLUE", "BG_MAGENTA", "BG_CYAN", "BG_WHITE",
     ] {
-    variable_names.add(name)
-    const_variables.add(name)
+    variable_names.insert(name)
+    const_variables.insert(name)
   }
   for variable in variables {
-    variable_names.add(variable.name())
+    variable_names.insert(variable.name())
     const_variables.remove(variable.name())
   }
   let mut const_changed = true
@@ -366,7 +366,7 @@ fn compile_full(
     for variable in variables {
       if !const_variables.contains(variable.name()) &&
         expression_is_const(variable.value(), const_variables) {
-        const_variables.add(variable.name())
+        const_variables.insert(variable.name())
         const_changed = true
       }
     }
@@ -378,7 +378,7 @@ fn compile_full(
   for definition in functions {
     let locals : Set[String] = Set([])
     for parameter in definition.parameters() {
-      locals.add(parameter.name())
+      locals.insert(parameter.name())
     }
     validate_expression_semantics(
       definition.body(),
@@ -466,7 +466,7 @@ fn compile_full(
   for value in variables {
     variable_map[value.name()] = value
     if !variable_name_set.contains(value.name()) {
-      variable_name_set.add(value.name())
+      variable_name_set.insert(value.name())
       ordered_variable_names.push(value.name())
     }
   }

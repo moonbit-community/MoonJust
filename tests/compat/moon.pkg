@@ -1,6 +1,5 @@
 import {
   "ZSeanYves/MoonJust/tests/testkit",
-  "moonbitlang/core/async",
   "moonbitlang/core/async/fs",
   "moonbitlang/core/async/stdio",
   "moonbitlang/core/env",
@@ -9,6 +8,10 @@ import {
   "moonbitlang/x/path",
   "moonbitlang/x/crypto",
 }
+
+import {
+  "moonbitlang/core/async",
+} for "wbtest"
 
 pkgtype(kind: "executable")
 

@@ -129,7 +129,7 @@ pub fn ProjectCompilation::new(
   let modules : Map[@modulepath.ModulePath, ProjectModule] = Map([])
   let absent : Set[@modulepath.ModulePath] = Set([])
   for path in absent_modules {
-    absent.add(path)
+    absent.insert(path)
   }
   for entry in entries {
     let path = entry.module_path()
@@ -351,7 +351,7 @@ fn ProjectCompilation::absent_module_reference(
   if seen.contains(seen_key) {
     return None
   }
-  seen.add(seen_key)
+  seen.insert(seen_key)
   guard self.module_compilation(from) is Some(compilation) else { return None }
   match compilation.alias_target(requested) {
     Some(target) =>
@@ -400,7 +400,7 @@ fn ProjectCompilation::resolve_module_reference(
   if seen.contains(seen_key) {
     return None
   }
-  seen.add(seen_key)
+  seen.insert(seen_key)
   guard self.module_compilation(from) is Some(compilation) else { return None }
   match compilation.alias_target(requested) {
     Some(target) =>
@@ -459,7 +459,7 @@ fn ProjectCompilation::resolve_recipe_reference(
   if seen.contains(seen_key) {
     return None
   }
-  seen.add(seen_key)
+  seen.insert(seen_key)
   guard self.module_compilation(from) is Some(compilation) else { return None }
   match compilation.alias_target(requested) {
     Some(target) => return self.resolve_recipe_reference(from, target, seen)
@@ -627,7 +627,7 @@ fn validate_project_recipe(
         )
         is Some(absent) {
         let address_key = project_recipe_key(address)
-        project.disabled_recipes.add(address_key)
+        project.disabled_recipes.insert(address_key)
         project.add_disabled_reason(address_key, absent)
         continue
       }
@@ -659,7 +659,7 @@ fn validate_project_recipe(
     validate_project_recipe(project, target, states, stack)
     if project.recipe_disabled(target.module_path(), target.recipe_name()) {
       let address_key = project_recipe_key(address)
-      project.disabled_recipes.add(address_key)
+      project.disabled_recipes.insert(address_key)
       project.copy_disabled_reasons(project_recipe_key(target), address_key)
       continue
     }
@@ -730,7 +730,7 @@ pub fn validate_project_compilation(
         project.resolve_recipe(path, target) is None {
         if project.absent_module_for_reference(path, target) is Some(absent) {
           let alias_key = project_symbol_key(path, symbol.name())
-          project.disabled_aliases.add(alias_key)
+          project.disabled_aliases.insert(alias_key)
           project.add_disabled_reason(alias_key, absent)
         } else {
           raise UnknownAliasTarget(
@@ -769,7 +769,7 @@ pub fn validate_project_compilation(
             recipe.recipe_name(),
           ) => {
           let alias_key = project_symbol_key(path, symbol.name())
-          project.disabled_aliases.add(alias_key)
+          project.disabled_aliases.insert(alias_key)
           project.copy_disabled_reasons(project_recipe_key(recipe), alias_key)
         }
         _ => ()

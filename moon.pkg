@@ -1,5 +1,4 @@
 import {
-  "moonbitlang/core/async",
   "ZSeanYves/MoonJust/internal/application",
   "ZSeanYves/MoonJust/internal/cli",
   "ZSeanYves/MoonJust/internal/host/process" @host_process,

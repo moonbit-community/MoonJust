@@ -96,7 +96,7 @@ pub fn Environment::names(self : Environment) -> ArrayView[String] {
 
 ///|
 pub fn Environment::mark_exported(self : Environment, name : String) -> Unit {
-  self.exported.add(name)
+  self.exported.insert(name)
 }
 
 ///|

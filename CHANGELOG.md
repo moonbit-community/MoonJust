@@ -9,6 +9,13 @@ the dates on which the corresponding moon.mod version entered source history;
 early 0.3.0 through 0.7.0-alpha.1 entries were development snapshots, not
 published releases.
 
+## 0.1.4 - 2026-11-29
+
+### Fixed
+
+- Restored compatibility with MoonBit 1.0.0-rc1. File and stdin reads now pass
+  bounded mutable views to the async reader.
+
 ## 0.1.3 - 2026-11-19
 
 ### Changed

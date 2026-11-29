@@ -176,7 +176,7 @@ async fn[
     if seen.contains(key) {
       raise Host(InvalidInput("duplicate cache argument `\{key}`"))
     }
-    seen.add(key)
+    seen.insert(key)
     guard argument.value() is Some(expression) else {
       raise Host(InvalidInput("cache argument `\{key}` requires a value"))
     }
@@ -277,7 +277,7 @@ fn empty_option_parameters(
         }
       Some("flag") | Some("multiple") =>
         match parameter {
-          Some(name) => result.add(name)
+          Some(name) => result.insert(name)
           None => ()
         }
       _ => ()

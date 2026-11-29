@@ -36,7 +36,7 @@ fn validate_recipe_expressions(
         validate_expression_semantics(value, variables, locals, functions)
       None => ()
     }
-    locals.add(parameter.name())
+    locals.insert(parameter.name())
   }
   for dependency in recipe.dependencies() {
     for argument in dependency.arguments() {

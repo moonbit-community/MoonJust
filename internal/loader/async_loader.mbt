@@ -152,8 +152,8 @@ async fn[T : @host.HostFs] build_graph(
     if files.length() >= limits.max_files {
       raise Host(InvalidInput("import graph file limit exceeded"))
     }
-    active.add(key)
-    active_paths.add(canonical)
+    active.insert(key)
+    active_paths.insert(canonical)
     active_stack.push(path)
     let loaded = if parent is None {
       root_source.with_context(

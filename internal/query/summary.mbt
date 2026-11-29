@@ -55,7 +55,7 @@ pub fn try_fast_summary(
         if seen.contains(recipe.name()) {
           return None
         }
-        seen.add(recipe.name())
+        seen.insert(recipe.name())
         if !recipe.name().has_prefix("_") {
           names.push(recipe.name())
         }

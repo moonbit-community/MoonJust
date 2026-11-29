@@ -314,7 +314,7 @@ async fn main {
     if platforms.contains(report.runner_os) {
       errors.push("duplicate platform report: " + report.runner_os)
     }
-    platforms.add(report.runner_os)
+    platforms.insert(report.runner_os)
     if report.target != target {
       errors.push(report.runner_os + ": report target does not match")
     }
@@ -346,7 +346,7 @@ async fn main {
       if seen.contains(row.upstream_id) {
         errors.push(report.runner_os + ": duplicate row " + row.upstream_id)
       } else {
-        seen.add(row.upstream_id)
+        seen.insert(row.upstream_id)
         let observations = rows_by_id.get(row.upstream_id).unwrap_or([])
         observations.push((report.runner_os, row))
         rows_by_id[row.upstream_id] = observations

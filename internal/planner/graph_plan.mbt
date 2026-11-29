@@ -306,9 +306,9 @@ fn plan_graph_recipe(
       plain_empty_fanout_children(compilation, recipe, attributes, options) {
       Some(children) => {
         for child in children {
-          ran.add(execution_key(child, []))
+          ran.insert(execution_key(child, []))
         }
-        ran.add(key)
+        ran.insert(key)
         return
       }
       None => ()
@@ -415,7 +415,7 @@ fn plan_graph_recipe(
     }
   }
   ignore(stack.pop())
-  ran.add(key)
+  ran.insert(key)
 }
 
 ///|

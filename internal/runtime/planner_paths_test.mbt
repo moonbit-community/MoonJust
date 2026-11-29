@@ -48,8 +48,8 @@ async test "both planners preserve shell argv, dependency order, output and dry-
       let stderr = Buffer()
       for event in host.output_events() {
         match event.0 {
-          Stdout => stdout.write_bytes(event.1)
-          Stderr => stderr.write_bytes(event.1)
+          Stdout => stdout.write_bytesview(event.1)
+          Stderr => stderr.write_bytesview(event.1)
         }
       }
       assert_eq(stderr.to_bytes(), b"echo prepare\necho 'two words'\n")

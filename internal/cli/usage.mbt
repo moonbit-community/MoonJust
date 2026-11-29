@@ -32,7 +32,7 @@ fn supplied_specs(
       .unwrap_or(token)
     let spec = option_index[spelling]
     if !seen.contains(spec.name) {
-      seen.add(spec.name)
+      seen.insert(spec.name)
       specs.push(spec)
     }
   }
