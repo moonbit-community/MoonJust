@@ -4,7 +4,7 @@ fn upstream_test_names(text : String) -> Set[String] {
   for raw in text.split("\n") {
     let name = raw.trim().to_owned()
     if !name.is_empty() {
-      names.add(name)
+      names.insert(name)
     }
   }
   names
@@ -68,7 +68,7 @@ async fn execute_moonbit_specs(
       .to_owned()
     if !fixture_path.has_suffix("upstream-fixtures.txt") &&
       outline_contains_spec(outline_text, spec) {
-      executed.add(upstream_test)
+      executed.insert(upstream_test)
     }
   }
   executed

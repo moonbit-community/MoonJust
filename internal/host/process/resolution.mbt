@@ -286,11 +286,11 @@ async fn read_bounded_process_output(
   while reader.read() is Some(chunk) {
     let remaining = limit - output.length()
     if chunk.length() > remaining {
-      output.write_bytes(chunk[:remaining])
+      output.write_bytesview(chunk[:remaining])
       process.cancel()
       return (output.to_bytes(), true)
     }
-    output.write_bytes(chunk)
+    output.write_bytesview(chunk)
   }
   (output.to_bytes(), false)
 }

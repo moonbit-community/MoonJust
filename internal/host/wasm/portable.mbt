@@ -55,7 +55,7 @@ pub impl @host.HostFs for ExecutionFs with fn read_file_range(
       return b""
     }
     let buffer = FixedArray::make(length, b'\x00')
-    let count = file.at(offset).read_into(buffer)
+    let count = file.at(offset).read_into(buffer.mut_view())
     buffer.unsafe_reinterpret_as_bytes()[:count].to_owned()
   } catch {
     error => raise read_error(error, path)
@@ -137,17 +137,15 @@ async fn portable_read_source(
   let result = Buffer(capacity=size_hint)
   let buffer = FixedArray::make(Int32::min(read_limit, 64 * 1024), b'\x00')
   while result.length() < read_limit {
-    let count = file.read_into(
-      buffer,
-      max_len=Int32::min(buffer.length(), read_limit - result.length()),
-    ) catch {
+    let limit = Int32::min(buffer.length(), read_limit - result.length())
+    let count = file.read_into(buffer.mut_view(end=limit)) catch {
       error =>
         raise InvalidInput("source read failed: " + (error : Error).to_string())
     }
     if count == 0 {
       break
     }
-    result.write_bytes(buffer.unsafe_reinterpret_as_bytes()[:count])
+    result.write_bytesview(buffer.unsafe_reinterpret_as_bytes()[:count])
   }
   result.to_bytes()
 }

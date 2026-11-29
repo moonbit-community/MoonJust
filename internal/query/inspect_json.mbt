@@ -112,7 +112,7 @@ pub fn private_assignments(ast : @syntax.Ast) -> Set[String] {
           assignment
           .attributes()
           .any(fn(attribute) { attribute.name() == "private" }) {
-          result.add(assignment.name())
+          result.insert(assignment.name())
         }
       _ => ()
     }

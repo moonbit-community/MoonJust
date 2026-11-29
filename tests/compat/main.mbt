@@ -134,12 +134,12 @@ async fn main {
     selected_found = true
     try check_document(contract, official, candidate) catch {
       error => {
-        failed_upstream.add(id)
+        failed_upstream.insert(id)
         failures.push(id + ": " + error.to_string())
       }
     } noraise {
       _ => {
-        documents_passed.add(id)
+        documents_passed.insert(id)
         @stdio.stdout.text.write("PASS  " + id + "\n")
       }
     }
@@ -190,7 +190,7 @@ async fn main {
     }
     if !platform_matches(details.platform, platform) {
       for upstream_test in details.upstream_tests {
-        deferred.add(upstream_test)
+        deferred.insert(upstream_test)
       }
       @stdio.stdout.text.write(
         "SKIP  " + name + " (platform=" + details.platform.unwrap_or("") + ")\n",
@@ -204,7 +204,7 @@ async fn main {
         name + ": regex expectations are forbidden; use exact bytes",
       )
       for upstream_test in details.upstream_tests {
-        failed_upstream.add(upstream_test)
+        failed_upstream.insert(upstream_test)
       }
       continue
     }
@@ -212,7 +212,7 @@ async fn main {
       official, case_dir, details, "official", architecture, cpu_count, "", platform,
     )
     for upstream_test in details.upstream_tests {
-      executed.add(upstream_test)
+      executed.insert(upstream_test)
     }
     if record_expected {
       write_expected(case_dir, official_result)
@@ -233,7 +233,7 @@ async fn main {
             name, snapshot_differences, snapshot, official_result,
           )
           for upstream_test in details.upstream_tests {
-            failed_upstream.add(upstream_test)
+            failed_upstream.insert(upstream_test)
           }
           failures.push(
             name +
@@ -285,7 +285,7 @@ async fn main {
     } else if expectation == "match" && differences.is_empty() {
       matched += 1
       for upstream_test in details.upstream_tests {
-        exact.add(upstream_test)
+        exact.insert(upstream_test)
       }
       @stdio.stdout.text.write("PASS  " + name + "\n")
     } else if expectation == "difference" &&
@@ -304,7 +304,7 @@ async fn main {
       } else {
         known += 1
         for upstream_test in details.upstream_tests {
-          known_upstream.add(upstream_test)
+          known_upstream.insert(upstream_test)
         }
       }
       @stdio.stdout.text.write(
@@ -313,7 +313,7 @@ async fn main {
     } else {
       write_difference_details(name, differences, expected, actual)
       for upstream_test in details.upstream_tests {
-        failed_upstream.add(upstream_test)
+        failed_upstream.insert(upstream_test)
       }
       failures.push(
         name +

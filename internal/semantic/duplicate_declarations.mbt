@@ -95,10 +95,10 @@ fn shadowed_declarations(
             recipe_error = Some(DuplicateRecipe(name~, first~, second~))
           }
         _ if depth <= previous.depth => {
-          shadowed.add(previous.span)
+          shadowed.insert(previous.span)
           winners[key] = current
         }
-        _ => shadowed.add(span)
+        _ => shadowed.insert(span)
       }
     }
   }

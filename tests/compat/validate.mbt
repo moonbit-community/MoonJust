@@ -72,7 +72,7 @@ async fn validate_inventory(
           "duplicate differential upstream identity: " + upstream_test,
         )
       } else {
-        manifest_upstream.add(upstream_test)
+        manifest_upstream.insert(upstream_test)
       }
       if !upstream_names.contains(upstream_test) {
         failures.push(

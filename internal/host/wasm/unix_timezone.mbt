@@ -4,7 +4,7 @@
 // §3.2). The v1 and v3 blocks are identical when both transition tables are empty.
 let rule_only_tzif_prefix : Bytes = {
   let block = Buffer()
-  block.write_bytes(b"TZif3")
+  block.write_bytesview(b"TZif3")
   for _ in 0..<15 {
     block.write_byte(b'\x00')
   }
@@ -12,7 +12,7 @@ let rule_only_tzif_prefix : Bytes = {
   for count in [0U, 0U, 0U, 0U, 1U, 4U] {
     block.write_uint_be(count)
   }
-  block.write_bytes(b"\x00\x00\x00\x00\x00\x00UTC\x00")
+  block.write_bytesview(b"\x00\x00\x00\x00\x00\x00UTC\x00")
   let data = block.to_bytes()
   data + data + b"\n"
 }

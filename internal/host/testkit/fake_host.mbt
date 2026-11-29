@@ -125,7 +125,7 @@ pub fn FakeHost::deny(
   self : FakeHost,
   capability : @host.HostCapability,
 ) -> Unit {
-  self.denied.add(capability)
+  self.denied.insert(capability)
 }
 
 ///|
@@ -141,7 +141,7 @@ pub fn FakeHost::mark_unavailable(
   self : FakeHost,
   capability : @host.HostCapability,
 ) -> Unit {
-  self.unavailable.add(capability)
+  self.unavailable.insert(capability)
 }
 
 ///|
@@ -169,13 +169,13 @@ pub fn FakeHost::put_non_executable_file(
   contents : Bytes,
 ) -> Unit {
   self.files[path] = contents
-  self.non_executable_files.add(path)
+  self.non_executable_files.insert(path)
 }
 
 ///|
 /// Register an empty directory without inventing a marker file.
 pub fn FakeHost::put_directory(self : FakeHost, path : @path.PathValue) -> Unit {
-  self.directories.add(path)
+  self.directories.insert(path)
 }
 
 ///|

@@ -25,12 +25,12 @@ async test "stream reads one open handle across short reads and pathname replace
       opens += 1
       @async_fs.open(name, mode=ReadOnly)
     },
-    (file, buffer, limit) => {
+    (file, dst) => {
       if reads.is_empty() {
         @async_fs.rename(root + "/new", name)
       }
-      reads.push(limit)
-      file.read_into(buffer, max_len=Int32::min(2, limit))
+      reads.push(dst.length())
+      file.read_into(dst.mut_view(end=Int32::min(2, dst.length())))
     },
   )
   assert_true(meta.is_file())
@@ -64,9 +64,9 @@ async test "empty stream emits one empty chunk without reading past its boundary
         opens += 1
         @async_fs.open(name, mode=ReadOnly)
       },
-      (file, buffer, limit) => {
+      (file, dst) => {
         reads += 1
-        file.read_into(buffer, max_len=limit)
+        file.read_into(dst)
       },
     ),
   )

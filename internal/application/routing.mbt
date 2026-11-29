@@ -135,14 +135,12 @@ pub async fn read_stdin_source_bounded(max_bytes : Int32) -> Bytes {
   let result = Buffer(capacity=Int32::min(read_limit, 64 * 1024))
   let buffer = FixedArray::make(Int32::min(read_limit, 64 * 1024), b'\x00')
   while result.length() < read_limit {
-    let count = @stdio.stdin.read_into(
-      buffer,
-      max_len=Int32::min(buffer.length(), read_limit - result.length()),
-    )
+    let limit = Int32::min(buffer.length(), read_limit - result.length())
+    let count = @stdio.stdin.read_into(buffer.mut_view(end=limit))
     if count == 0 {
       break
     }
-    result.write_bytes(buffer.unsafe_reinterpret_as_bytes()[:count])
+    result.write_bytesview(buffer.unsafe_reinterpret_as_bytes()[:count])
   }
   result.to_bytes()
 }

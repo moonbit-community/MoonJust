@@ -91,7 +91,7 @@ async fn registrations(version : String) -> Map[String, Registration] {
       ignored.iter().all(h => hosts.contains(h)) else {
       fail(row)
     }
-    exceptions.add(id)
+    exceptions.insert(id)
     let anchor = f[1].to_owned()
     if result.get(id) is Some(c) {
       assert_eq(c.anchor, anchor, msg=id)
@@ -392,10 +392,10 @@ async fn main {
   let next = registrations("1.59.0")
   let keys : Set[String] = Set([])
   for id, _ in prev {
-    keys.add(id)
+    keys.insert(id)
   }
   for id, _ in next {
-    keys.add(id)
+    keys.insert(id)
   }
   let delta = ["change\tupstream_id\tjust_1.57.0\tjust_1.59.0"]
   for id in sorted(keys.iter().collect()) {

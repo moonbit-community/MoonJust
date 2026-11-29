@@ -247,7 +247,7 @@ fn validate_alias(
     if seen.contains(current) {
       raise AliasCycle(name=current, span=definition.span())
     }
-    seen.add(current)
+    seen.insert(current)
     match alias_names.get(current) {
       Some(next) => current = next
       None => {
@@ -296,7 +296,7 @@ fn validate_dependency_graph(
         if alias_seen.contains(target) {
           raise AliasCycle(name=target, span=dependency.span())
         }
-        alias_seen.add(target)
+        alias_seen.insert(target)
         target = next
       }
     }
@@ -374,7 +374,7 @@ fn recipe_option_parameter_names(recipe : @syntax.Recipe) -> Set[String] {
     guard first.value() is Some(String(name)) else { continue }
     for argument in attribute.arguments()[1:] {
       match argument.key() {
-        Some("long") | Some("short") => result.add(name.cooked())
+        Some("long") | Some("short") => result.insert(name.cooked())
         _ => ()
       }
     }
@@ -393,7 +393,7 @@ fn recipe_flag_parameter_names(recipe : @syntax.Recipe) -> Set[String] {
     guard first.value() is Some(String(name)) else { continue }
     for argument in attribute.arguments()[1:] {
       if argument.key() == Some("flag") {
-        result.add(name.cooked())
+        result.insert(name.cooked())
       }
     }
   }
@@ -469,7 +469,7 @@ fn validate_parameters(recipe : @syntax.Recipe) -> Unit raise SemanticError {
         span=parameter.span(),
       )
     }
-    names.add(parameter.name())
+    names.insert(parameter.name())
     if option_parameters.contains(parameter.name()) {
       continue
     }

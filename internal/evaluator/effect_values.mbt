@@ -114,7 +114,7 @@ fn[T : @host.HostRandom] choose_value(
         span,
       )
     }
-    unique.add(character)
+    unique.insert(character)
   }
   let range = 1UL << 32
   let bound = alphabet.length().reinterpret_as_uint().to_uint64()

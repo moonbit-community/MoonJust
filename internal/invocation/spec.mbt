@@ -179,7 +179,7 @@ fn compile_argument_attribute(
         span=attribute_key_span(argument, key),
       )
     }
-    keys.add(key)
+    keys.insert(key)
     match key {
       "long" => {
         let value = match argument.value() {

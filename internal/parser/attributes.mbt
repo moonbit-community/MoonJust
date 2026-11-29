@@ -165,7 +165,7 @@ fn Parser::parse_attribute_group(
                 span=argument.span(),
               )
             }
-            cache_keys.add(key)
+            cache_keys.insert(key)
             if argument.value() is None {
               raise MissingAttributeKeyValue(key~, span=argument.span())
             }

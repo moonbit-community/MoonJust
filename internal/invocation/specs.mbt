@@ -9,7 +9,7 @@ fn resolve_recipe_name(
     if seen.contains(current) {
       return None
     }
-    seen.add(current)
+    seen.insert(current)
     current = next
   }
   if compilation.recipe(current) is Some(_) {

@@ -150,7 +150,7 @@ async fn main {
       let path = f[1].to_owned()
       paths.push(@fs.realpath(SOURCE + "/" + path))
       hashes.push(f[0].split(" ").last().unwrap().to_owned())
-      sources.add(path)
+      sources.insert(path)
     }
     let mut first = 0
     while first < paths.length() {
