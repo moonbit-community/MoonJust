@@ -1,5 +1,5 @@
 import {
-  "ZSeanYves/MoonJust/internal/path",
+  "cli/just/internal/path",
 }
 
 supported_targets = "wasm"

@@ -1,9 +1,9 @@
 import {
   "moonbitlang/core/async",
-  "ZSeanYves/MoonJust/internal/diagnostic",
-  "ZSeanYves/MoonJust/internal/lexer",
-  "ZSeanYves/MoonJust/internal/source",
-  "ZSeanYves/MoonJust/internal/syntax",
+  "cli/just/internal/diagnostic",
+  "cli/just/internal/lexer",
+  "cli/just/internal/source",
+  "cli/just/internal/syntax",
 }
 
 supported_targets = "wasm"

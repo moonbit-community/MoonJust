@@ -31,7 +31,7 @@ async fn main {
     guard fields.length() == 4 else {
       fail("unexpected outline record: " + line.to_owned())
     }
-    let pkg_path = fields[1].strip_prefix("ZSeanYves/MoonJust/").unwrap_or("")
+    let pkg_path = fields[1].strip_prefix("cli/just/").unwrap_or("")
     let loc = fields[2].split(":").collect()
     guard loc.length() == 2 else {
       fail("invalid outline location: " + line.to_owned())

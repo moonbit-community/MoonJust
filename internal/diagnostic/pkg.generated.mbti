@@ -1,8 +1,8 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/internal/diagnostic"
+package "cli/just/internal/diagnostic"
 
 import {
-  "ZSeanYves/MoonJust/internal/source",
+  "cli/just/internal/source",
   "moonbitlang/core/debug",
 }
 

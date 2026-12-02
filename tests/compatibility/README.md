@@ -95,7 +95,7 @@ and names against `moon test --outline`. [Spec index](upstream/just-1.59.0/spec-
 moon build --release --target wasm .
 moon build --release --target native ./tests/wasm_reentry
 moon run --target native ./tests/compat -- \
-  --candidate _build/wasm/release/build/MoonJust.wasm --candidate-runner moonrun \
+  --candidate _build/wasm/release/build/just.wasm --candidate-runner moonrun \
   --wasm-reentry _build/native/release/build/tests/wasm_reentry/wasm_reentry.exe \
   --official just --execution-target wasm --strict-coverage --allow-deferred-platform \
   --coverage-report _build/coverage-wasm.json

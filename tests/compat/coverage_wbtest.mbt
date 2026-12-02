@@ -6,13 +6,13 @@ test "coverage outline requires exact location and test name" {
   let spec = specs["clean::tests::empty"]
   assert_true(
     outline_contains_spec(
-      "   1. ZSeanYves/MoonJust/internal/path upstream_clean_test.mbt:14 index=0 name=\"clean empty_path_maps_to_current_dir\"",
+      "   1. cli/just/internal/path upstream_clean_test.mbt:14 index=0 name=\"clean empty_path_maps_to_current_dir\"",
       spec,
     ),
   )
   assert_false(
     outline_contains_spec(
-      "   1. ZSeanYves/MoonJust/internal/path upstream_clean_test.mbt:14 index=0 name=\"clean empty_path_maps_to_current_dir changed\"",
+      "   1. cli/just/internal/path upstream_clean_test.mbt:14 index=0 name=\"clean empty_path_maps_to_current_dir changed\"",
       spec,
     ),
   )

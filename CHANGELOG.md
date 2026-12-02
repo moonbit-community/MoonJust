@@ -9,6 +9,12 @@ the dates on which the corresponding moon.mod version entered source history;
 early 0.3.0 through 0.7.0-alpha.1 entries were development snapshots, not
 published releases.
 
+## cli/just 0.1.0 - 2026-12-02
+
+The first release under `cli/just` carries forward `ZSeanYves/MoonJust` 0.1.4
+and its just 1.59.0 compatibility. The previous module is deprecated. Run
+`moonx cli/just` to use the new module. Its `--version` output is `moonjust v0.1.0`.
+
 ## 0.1.4 - 2026-11-29
 
 ### Fixed

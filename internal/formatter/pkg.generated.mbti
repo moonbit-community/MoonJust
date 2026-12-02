@@ -1,11 +1,11 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/internal/formatter"
+package "cli/just/internal/formatter"
 
 import {
-  "ZSeanYves/MoonJust/internal/diagnostic",
-  "ZSeanYves/MoonJust/internal/parser",
-  "ZSeanYves/MoonJust/internal/source",
-  "ZSeanYves/MoonJust/internal/syntax",
+  "cli/just/internal/diagnostic",
+  "cli/just/internal/parser",
+  "cli/just/internal/source",
+  "cli/just/internal/syntax",
   "moonbitlang/core/debug",
 }
 

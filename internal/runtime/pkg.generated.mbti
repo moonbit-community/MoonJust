@@ -1,9 +1,9 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/internal/runtime"
+package "cli/just/internal/runtime"
 
 import {
-  "ZSeanYves/MoonJust/internal/host",
-  "ZSeanYves/MoonJust/internal/planner",
+  "cli/just/internal/host",
+  "cli/just/internal/planner",
   "moonbitlang/core/debug",
 }
 

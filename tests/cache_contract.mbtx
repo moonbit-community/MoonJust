@@ -236,7 +236,7 @@ async fn cache_attribute_dump(wasm : String) -> Unit {
 
 ///|
 async fn main {
-  let wasm = @fs.realpath("_build/wasm/release/build/MoonJust.wasm")
+  let wasm = @fs.realpath("_build/wasm/release/build/just.wasm")
   environment_variables_may_be_removed_from_cache_key(wasm)
   environment_variables_may_be_added_to_cache_key(wasm)
   environment_may_be_expression(wasm)

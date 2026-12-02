@@ -1,9 +1,9 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/internal/lexer"
+package "cli/just/internal/lexer"
 
 import {
-  "ZSeanYves/MoonJust/internal/diagnostic",
-  "ZSeanYves/MoonJust/internal/source",
+  "cli/just/internal/diagnostic",
+  "cli/just/internal/source",
   "moonbitlang/core/debug",
 }
 
