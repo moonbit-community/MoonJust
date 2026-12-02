@@ -1,11 +1,11 @@
 import {
-  "ZSeanYves/MoonJust/internal/cache",
-  "ZSeanYves/MoonJust/internal/evaluator",
-  "ZSeanYves/MoonJust/internal/host/fs" @host_fs,
-  "ZSeanYves/MoonJust/internal/host/wasm" @wasm_host,
-  "ZSeanYves/MoonJust/internal/parser",
-  "ZSeanYves/MoonJust/internal/path",
-  "ZSeanYves/MoonJust/internal/source",
+  "cli/just/internal/cache",
+  "cli/just/internal/evaluator",
+  "cli/just/internal/host/fs" @host_fs,
+  "cli/just/internal/host/wasm" @wasm_host,
+  "cli/just/internal/parser",
+  "cli/just/internal/path",
+  "cli/just/internal/source",
   "moonbitlang/core/async",
   "moonbitlang/core/async/fs",
 } for "test"

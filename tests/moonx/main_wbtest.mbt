@@ -1,12 +1,12 @@
 ///|
 async test "MoonX candidate uses a direct argv prefix" {
-  let candidate = prepare_candidate("ZSeanYves/MoonJust@0.1.2")
+  let candidate = prepare_candidate("cli/just@0.1.0")
   assert_true(
     candidate.executable == "moonx" ||
     candidate.executable.to_lower().has_suffix(".exe"),
   )
   assert_eq(candidate.arguments(["--version"]), [
-    "--target", "wasm", "ZSeanYves/MoonJust@0.1.2", "--version",
+    "--target", "wasm", "cli/just@0.1.0", "--version",
   ])
 }
 

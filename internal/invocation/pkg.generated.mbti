@@ -1,14 +1,14 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/internal/invocation"
+package "cli/just/internal/invocation"
 
 import {
-  "ZSeanYves/MoonJust/internal/diagnostic",
-  "ZSeanYves/MoonJust/internal/evaluator",
-  "ZSeanYves/MoonJust/internal/modulepath",
-  "ZSeanYves/MoonJust/internal/semantic",
-  "ZSeanYves/MoonJust/internal/source",
-  "ZSeanYves/MoonJust/internal/syntax",
-  "ZSeanYves/MoonJust/internal/value",
+  "cli/just/internal/diagnostic",
+  "cli/just/internal/evaluator",
+  "cli/just/internal/modulepath",
+  "cli/just/internal/semantic",
+  "cli/just/internal/source",
+  "cli/just/internal/syntax",
+  "cli/just/internal/value",
   "moonbitlang/core/debug",
 }
 

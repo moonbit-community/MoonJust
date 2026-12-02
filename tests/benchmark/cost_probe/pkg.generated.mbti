@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/tests/benchmark/cost_probe"
+package "cli/just/tests/benchmark/cost_probe"
 
 // Values
 

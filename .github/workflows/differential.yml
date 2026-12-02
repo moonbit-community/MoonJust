@@ -28,7 +28,7 @@ jobs:
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: moonjust-wasm
-          path: _build/wasm/release/build/MoonJust.wasm
+          path: _build/wasm/release/build/just.wasm
           if-no-files-found: error
 
   compatibility:
@@ -51,7 +51,7 @@ jobs:
           name: moonjust-wasm
           path: _build/wasm/release/build
       - run: moon build --release --target native ./tests/wasm_reentry
-      - run: moon run --target native ./tests/compat -- --candidate _build/wasm/release/build/MoonJust.wasm --candidate-runner moonrun --wasm-reentry _build/native/release/build/tests/wasm_reentry/wasm_reentry.exe --official just --strict-coverage --allow-deferred-platform --execution-target wasm --coverage-report _build/coverage.json
+      - run: moon run --target native ./tests/compat -- --candidate _build/wasm/release/build/just.wasm --candidate-runner moonrun --wasm-reentry _build/native/release/build/tests/wasm_reentry/wasm_reentry.exe --official just --strict-coverage --allow-deferred-platform --execution-target wasm --coverage-report _build/coverage.json
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         if: ${{ !cancelled() }}
         with:

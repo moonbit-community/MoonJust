@@ -1,15 +1,15 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/internal/evaluator"
+package "cli/just/internal/evaluator"
 
 import {
-  "ZSeanYves/MoonJust/internal/diagnostic",
-  "ZSeanYves/MoonJust/internal/host",
-  "ZSeanYves/MoonJust/internal/parser",
-  "ZSeanYves/MoonJust/internal/path",
-  "ZSeanYves/MoonJust/internal/semantic",
-  "ZSeanYves/MoonJust/internal/source",
-  "ZSeanYves/MoonJust/internal/syntax",
-  "ZSeanYves/MoonJust/internal/value",
+  "cli/just/internal/diagnostic",
+  "cli/just/internal/host",
+  "cli/just/internal/parser",
+  "cli/just/internal/path",
+  "cli/just/internal/semantic",
+  "cli/just/internal/source",
+  "cli/just/internal/syntax",
+  "cli/just/internal/value",
   "moonbitlang/core/debug",
   "moonbitlang/core/set",
 }
@@ -58,7 +58,7 @@ pub(all) suberror EvaluationError {
   UndefinedVariable(name~ : String, span~ : @source.Span)
   VariableCycle(name~ : String, stack~ : Array[String], span~ : @source.Span)
   TypeMismatch(expected~ : String, actual~ : String, span~ : @source.Span)
-  Builtin(@ZSeanYves/MoonJust/internal/builtin.BuiltinError, span~ : @source.Span)
+  Builtin(@cli/just/internal/builtin.BuiltinError, span~ : @source.Span)
   EffectRequired(effect~ : String, span~ : @source.Span)
   Host(@host.HostError, span~ : @source.Span)
   ProcessFailure(code~ : Int32, span~ : @source.Span)

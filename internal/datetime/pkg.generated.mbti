@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/internal/datetime"
+package "cli/just/internal/datetime"
 
 // Values
 pub fn format(Int64, Int32, String, utc? : Bool) -> String raise FormatError

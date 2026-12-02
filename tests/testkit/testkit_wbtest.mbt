@@ -2,8 +2,8 @@
 async test "prepared command preserves executable prefix and subject" {
   let command = prepare_command(
     "moonx",
-    ["--target", "wasm", "ZSeanYves/MoonJust@0.1.2"],
-    subject_path="ZSeanYves/MoonJust@0.1.2",
+    ["--target", "wasm", "cli/just@0.1.0"],
+    subject_path="cli/just@0.1.0",
   )
   assert_true(
     if is_windows_platform() {
@@ -13,9 +13,9 @@ async test "prepared command preserves executable prefix and subject" {
     },
   )
   assert_eq(command.arguments(["--version"]), [
-    "--target", "wasm", "ZSeanYves/MoonJust@0.1.2", "--version",
+    "--target", "wasm", "cli/just@0.1.0", "--version",
   ])
-  assert_eq(command.subject(), "ZSeanYves/MoonJust@0.1.2")
+  assert_eq(command.subject(), "cli/just@0.1.0")
   assert_true(command.is_wrapped())
 }
 

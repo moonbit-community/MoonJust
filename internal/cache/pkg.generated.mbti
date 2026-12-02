@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/internal/cache"
+package "cli/just/internal/cache"
 
 import {
   "moonbitlang/core/debug",
@@ -95,7 +95,7 @@ pub fn CacheManifest::recipe(Self) -> String
 pub fn CacheManifest::to_repr(Self) -> @debug.Repr
 
 pub struct ContentHasher {
-  inner : @ZSeanYves/MoonJust/internal/builtin.Blake3Hasher
+  inner : @cli/just/internal/builtin.Blake3Hasher
 }
 pub fn ContentHasher::finalize(Self) -> String
 pub fn ContentHasher::new() -> Self

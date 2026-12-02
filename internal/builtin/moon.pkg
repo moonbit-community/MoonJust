@@ -1,7 +1,7 @@
 import {
   "moonbit-community/unicode-data" @unicode,
-  "ZSeanYves/MoonJust/internal/path",
-  "ZSeanYves/MoonJust/internal/value",
+  "cli/just/internal/path",
+  "cli/just/internal/value",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/string",
   "moonbitlang/regexp",

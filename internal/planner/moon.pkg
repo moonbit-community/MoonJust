@@ -1,28 +1,28 @@
 import {
-  "ZSeanYves/MoonJust/internal/environment",
-  "ZSeanYves/MoonJust/internal/diagnostic",
-  "ZSeanYves/MoonJust/internal/evaluator",
-  "ZSeanYves/MoonJust/internal/host",
-  "ZSeanYves/MoonJust/internal/invocation",
-  "ZSeanYves/MoonJust/internal/modulepath",
-  "ZSeanYves/MoonJust/internal/path",
-  "ZSeanYves/MoonJust/internal/semantic",
-  "ZSeanYves/MoonJust/internal/source",
-  "ZSeanYves/MoonJust/internal/syntax",
-  "ZSeanYves/MoonJust/internal/value",
-  "ZSeanYves/MoonJust/internal/builtin",
-  "ZSeanYves/MoonJust/internal/cache",
+  "cli/just/internal/environment",
+  "cli/just/internal/diagnostic",
+  "cli/just/internal/evaluator",
+  "cli/just/internal/host",
+  "cli/just/internal/invocation",
+  "cli/just/internal/modulepath",
+  "cli/just/internal/path",
+  "cli/just/internal/semantic",
+  "cli/just/internal/source",
+  "cli/just/internal/syntax",
+  "cli/just/internal/value",
+  "cli/just/internal/builtin",
+  "cli/just/internal/cache",
   "moonbitlang/core/async",
   "moonbitlang/core/encoding/utf8",
-  "ZSeanYves/MoonJust/internal/datetime",
+  "cli/just/internal/datetime",
 }
 
 import {
-  "ZSeanYves/MoonJust/internal/parser",
+  "cli/just/internal/parser",
 } for "test"
 
 import {
-  "ZSeanYves/MoonJust/internal/parser",
+  "cli/just/internal/parser",
 } for "wbtest"
 
 supported_targets = "wasm"

@@ -1,9 +1,9 @@
 import {
-  "ZSeanYves/MoonJust/internal/application",
-  "ZSeanYves/MoonJust/internal/cli",
-  "ZSeanYves/MoonJust/internal/host/process" @host_process,
-  "ZSeanYves/MoonJust/internal/host/wasm" @host_wasm,
-  "ZSeanYves/MoonJust/internal/lexer",
+  "cli/just/internal/application",
+  "cli/just/internal/cli",
+  "cli/just/internal/host/process" @host_process,
+  "cli/just/internal/host/wasm" @host_wasm,
+  "cli/just/internal/lexer",
   "moonbitlang/core/async/stdio",
   "moonbitlang/core/env",
 }

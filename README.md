@@ -2,6 +2,10 @@
 
 MoonJust runs justfiles through MoonX and targets CLI compatibility with **just 1.59.0**.
 
+If you use the deprecated `ZSeanYves/MoonJust` module, replace its name in your
+`moonx` command with `cli/just`. For scripts that pin a version, use
+`moonx cli/just@0.1.0` followed by your usual options and recipe.
+
 ## Usage
 
 Save this recipe as `justfile`.
@@ -13,14 +17,14 @@ hello name="world":
 
 ```sh
 # Run the default recipe (prints "Hello, world!")
-moonx ZSeanYves/MoonJust
+moonx cli/just
 
 # List recipes, then run one with an argument
-moonx ZSeanYves/MoonJust --list
-moonx ZSeanYves/MoonJust hello MoonBit
+moonx cli/just --list
+moonx cli/just hello MoonBit
 
 # Preview the shell command
-moonx ZSeanYves/MoonJust --dry-run hello MoonBit
+moonx cli/just --dry-run hello MoonBit
 ```
 
 MoonJust looks for a justfile in the current directory and its parents. By default, the first recipe runs when you omit the recipe name. Use `[default]` to select a different recipe.

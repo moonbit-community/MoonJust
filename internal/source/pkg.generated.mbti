@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/internal/source"
+package "cli/just/internal/source"
 
 import {
   "moonbitlang/core/debug",

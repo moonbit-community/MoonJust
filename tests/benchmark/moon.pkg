@@ -1,5 +1,5 @@
 import {
-  "ZSeanYves/MoonJust/tests/testkit",
+  "cli/just/tests/testkit",
   "moonbitlang/core/async",
   "moonbitlang/core/async/fs",
   "moonbitlang/core/async/stdio",

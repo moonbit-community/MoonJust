@@ -1,16 +1,16 @@
 ///|
-pub extend ExecutionFs with @ZSeanYves/MoonJust/internal/host.HostScriptTemp::{
+pub extend ExecutionFs with @cli/just/internal/host.HostScriptTemp::{
   remove_script_temp,
   create_script_temp,
 }
 
 ///|
-pub extend ExecutionFs with @ZSeanYves/MoonJust/internal/host.HostAtomicFs::{
+pub extend ExecutionFs with @cli/just/internal/host.HostAtomicFs::{
   write_file_atomic,
 }
 
 ///|
-pub extend ExecutionFs with @ZSeanYves/MoonJust/internal/host.HostCacheStore::{
+pub extend ExecutionFs with @cli/just/internal/host.HostCacheStore::{
   write_cache_manifest,
   release_cache_lease,
   clean_cache,
@@ -19,7 +19,7 @@ pub extend ExecutionFs with @ZSeanYves/MoonJust/internal/host.HostCacheStore::{
 }
 
 ///|
-pub extend ExecutionFs with @ZSeanYves/MoonJust/internal/host.HostFs::{
+pub extend ExecutionFs with @cli/just/internal/host.HostFs::{
   file_size,
   can_execute,
   read_source,
@@ -33,28 +33,24 @@ pub extend ExecutionFs with @ZSeanYves/MoonJust/internal/host.HostFs::{
 }
 
 ///|
-pub extend ExecutionFs with @ZSeanYves/MoonJust/internal/host.HostClock::{
-  now_millis,
-}
+pub extend ExecutionFs with @cli/just/internal/host.HostClock::{now_millis}
 
 ///|
-pub extend ExecutionFs with @ZSeanYves/MoonJust/internal/host.HostEnv::{
+pub extend ExecutionFs with @cli/just/internal/host.HostEnv::{
   env_entries,
   env_get,
   current_dir,
 }
 
 ///|
-pub extend ExecutionFs with @ZSeanYves/MoonJust/internal/host.HostPlatform::{
+pub extend ExecutionFs with @cli/just/internal/host.HostPlatform::{
   platform_info,
 }
 
 ///|
-pub extend ExecutionFs with @ZSeanYves/MoonJust/internal/host.HostRandom::{
-  random_bytes,
-}
+pub extend ExecutionFs with @cli/just/internal/host.HostRandom::{random_bytes}
 
 ///|
-pub extend ExecutionFs with @ZSeanYves/MoonJust/internal/host.HostTerminal::{
+pub extend ExecutionFs with @cli/just/internal/host.HostTerminal::{
   terminal_info,
 }

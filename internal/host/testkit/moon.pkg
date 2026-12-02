@@ -1,7 +1,7 @@
 import {
-  "ZSeanYves/MoonJust/internal/cache",
-  "ZSeanYves/MoonJust/internal/host",
-  "ZSeanYves/MoonJust/internal/path",
+  "cli/just/internal/cache",
+  "cli/just/internal/host",
+  "cli/just/internal/path",
   "moonbitlang/core/encoding/utf8",
 }
 

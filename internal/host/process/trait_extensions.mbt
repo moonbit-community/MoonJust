@@ -1,9 +1,9 @@
 ///|
-pub extend ProcessAdapter with @ZSeanYves/MoonJust/internal/host.HostAsyncOutput::{
+pub extend ProcessAdapter with @cli/just/internal/host.HostAsyncOutput::{
   write_output,
 }
 
 ///|
-pub extend ProcessAdapter with @ZSeanYves/MoonJust/internal/host.HostProcess::{
+pub extend ProcessAdapter with @cli/just/internal/host.HostProcess::{
   run_process,
 }

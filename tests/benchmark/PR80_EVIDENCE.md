@@ -105,7 +105,7 @@ done
 for side in before after; do
   (cd "$trial/$side" && moon bench --release --target wasm \
     internal/evaluator/builtin_bench_test.mbt) > "$trial/warm-$side.log"
-  cp -R tests/benchmark/cost_probe "$trial/$side/tests/benchmark/"
+  git archive 12d7f9cfa44e26b3bbe6951cfade9ad36bd4d37c tests/benchmark/cost_probe | tar -x -C "$trial/$side"
   (cd "$trial/$side" && \
     moon test --target-dir _build/cost --target wasm --enable-coverage tests/benchmark/cost_probe && \
     moon coverage report -f coveralls -o "$trial/cost-$side.json" \

@@ -1,7 +1,7 @@
 import {
-  "ZSeanYves/MoonJust/internal/host",
-  "ZSeanYves/MoonJust/internal/lexer",
-  "ZSeanYves/MoonJust/internal/path",
+  "cli/just/internal/host",
+  "cli/just/internal/lexer",
+  "cli/just/internal/path",
   "moonbitlang/core/encoding/utf8",
 }
 

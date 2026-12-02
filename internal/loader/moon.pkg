@@ -1,24 +1,24 @@
 import {
-  "ZSeanYves/MoonJust/internal/diagnostic",
-  "ZSeanYves/MoonJust/internal/formatter",
-  "ZSeanYves/MoonJust/internal/host",
-  "ZSeanYves/MoonJust/internal/modulepath",
-  "ZSeanYves/MoonJust/internal/parser",
-  "ZSeanYves/MoonJust/internal/lexer",
-  "ZSeanYves/MoonJust/internal/path",
-  "ZSeanYves/MoonJust/internal/source",
-  "ZSeanYves/MoonJust/internal/semantic",
-  "ZSeanYves/MoonJust/internal/syntax",
+  "cli/just/internal/diagnostic",
+  "cli/just/internal/formatter",
+  "cli/just/internal/host",
+  "cli/just/internal/modulepath",
+  "cli/just/internal/parser",
+  "cli/just/internal/lexer",
+  "cli/just/internal/path",
+  "cli/just/internal/source",
+  "cli/just/internal/semantic",
+  "cli/just/internal/syntax",
 }
 
 import {
   "moonbitlang/core/async",
-  "ZSeanYves/MoonJust/internal/host/testkit" @host_testkit,
+  "cli/just/internal/host/testkit" @host_testkit,
 } for "test"
 
 import {
   "moonbitlang/core/async",
-  "ZSeanYves/MoonJust/internal/host/testkit" @host_testkit,
+  "cli/just/internal/host/testkit" @host_testkit,
 } for "wbtest"
 
 supported_targets = "wasm"

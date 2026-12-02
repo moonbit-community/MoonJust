@@ -1,9 +1,9 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/internal/host/testkit"
+package "cli/just/internal/host/testkit"
 
 import {
-  "ZSeanYves/MoonJust/internal/host",
-  "ZSeanYves/MoonJust/internal/path",
+  "cli/just/internal/host",
+  "cli/just/internal/path",
   "moonbitlang/core/set",
 }
 

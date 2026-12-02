@@ -1,8 +1,8 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "ZSeanYves/MoonJust/internal/builtin"
+package "cli/just/internal/builtin"
 
 import {
-  "ZSeanYves/MoonJust/internal/value",
+  "cli/just/internal/value",
   "moonbitlang/core/debug",
   "moonbitlang/regexp",
   "moonbitlang/x/crypto",

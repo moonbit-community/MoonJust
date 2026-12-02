@@ -1,8 +1,8 @@
 import {
-  "ZSeanYves/MoonJust/internal/diagnostic",
-  "ZSeanYves/MoonJust/internal/parser",
-  "ZSeanYves/MoonJust/internal/source",
-  "ZSeanYves/MoonJust/internal/syntax",
+  "cli/just/internal/diagnostic",
+  "cli/just/internal/parser",
+  "cli/just/internal/source",
+  "cli/just/internal/syntax",
 }
 
 supported_targets = "wasm"
